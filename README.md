@@ -68,8 +68,8 @@ Abrir en el navegador la URL que muestra la terminal (por defecto, `http://local
   tanto para detectar repetidas como para encadenar.
 - **La ñ es una letra distinta de la n.** Limitación conocida: la API trata la ñ como n,
   así que puede aceptar palabras con ñ que no existen (por ejemplo, "sañ", que valida como "san").
-- **Palabras de una letra:** solo valen "a", "e", "o", "u" e "y". La API acepta cualquier
-  letra suelta ("i", "d"), pero no son palabras del español.
+- **Palabras de una letra:** solo valen "a", "e", "o", "u" e "y". La API acepta también las 
+  letras sueltas "i", "d", pero no son palabras del español, así que se limitaron.
 - **Los errores se borran al empezar a escribir** la siguiente palabra.
 - **Si falla la conexión con la API**, se muestra un aviso y se puede seguir intentando:
   la palabra no se agrega y la partida no termina.
@@ -84,16 +84,19 @@ Abrir en el navegador la URL que muestra la terminal (por defecto, `http://local
 ## Leaderboard
 
 - Se guarda en el `localStorage` del navegador.
-- Solo se ofrece guardar si el puntaje entra en el top 10, y es opcional.
+- Solo se ofrece guardar si el puntaje entra en el top 10 o si hay menos de 10 puntajes guardados, y es opcional.
 - Para entrar con el ranking lleno hay que **superar** al último: en caso de empate, se
   queda el puntaje que ya estaba.
 
-## Interfaz
+## Decisiones de diseño
 
 - **Reiniciar pide confirmación solo si hay una partida en curso**, para no perderla por accidente.
-- **La cadena tiene altura fija con scroll** y siempre muestra las últimas palabras.
+- **La cadena crece hasta tres renglones y después tiene scroll**, que siempre muestra
+  las últimas palabras.
 - **Los textos en fuente pixel van sin tilde**, porque la fuente no dibuja las letras acentuadas.
-- **No es responsive**: está pensado para pantallas de escritorio.
+- **Es responsive**: en pantallas chicas se achican las letras, el botón Enviar baja
+  debajo del input para que se lea la pista completa, el fin de partida pasa a una
+  columna y los botones del gabinete se centran.
 
 ## Estado de la aplicación
 
@@ -104,7 +107,7 @@ Abrir en el navegador la URL que muestra la terminal (por defecto, `http://local
 
 ```
 src/
-├── assets/icons/              // íconos pixel de los botones
+├── assets/icons/              // íconos pixel de los botones y del timer
 ├── components/
 │   ├── Game.jsx               // una partida: cadena, validación, tiempo y modales
 │   └── ...                    // componentes de la interfaz
@@ -116,7 +119,8 @@ src/
 ├── utils/
 │   ├── normalizeWord.js       // ignora tildes y mayúsculas al comparar
 │   └── validations.js         // reglas de validación de palabras e iniciales
-├── App.jsx
+├── App.jsx                    // ubica el juego en la pantalla
+├── index.css                  // estética del juego
 └── main.jsx                   // punto de entrada
 ```
 
@@ -124,7 +128,8 @@ src/
 
 - [React](https://react.dev/) + [Vite](https://vite.dev/)
 - [axios](https://axios-http.com/) para las llamadas HTTP
-- CSS propio, sin librerías de estilos
+- [Bootstrap](https://getbootstrap.com/) (solo CSS) para el posicionamiento y el responsive
+- CSS propio para la estética (colores, bordes, sombras y fuentes)
 - Fuentes [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) y
   [VT323](https://fonts.google.com/specimen/VT323) de Google Fonts
 - [ESLint](https://eslint.org/) como linter
